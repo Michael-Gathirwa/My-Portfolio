@@ -7,10 +7,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/boxicons/css/boxicons.min.css">
     <link rel="stylesheet" href="port.css">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (sessionStorage.getItem('wipe')) document.documentElement.classList.add('arriving'); } catch (e) {}
+    </script>
 </head>
 <body>
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
     <header class="header scrolled">
         <a href="index.html" class="logo">Klaus<span>.</span></a>
         <nav class="navbar" style="display:flex;position:static;padding:0;background:none;border:none;">
@@ -41,6 +47,7 @@
         <p>&copy; 2026 Michael Gathirwa Kiberenge. Designed &amp; built in Nairobi.</p>
     </footer>
 
+    <script src="vendor/lenis.min.js"></script>
     <script src="port.js"></script>
 </body>
 </html>

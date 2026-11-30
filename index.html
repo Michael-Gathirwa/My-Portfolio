@@ -8,10 +8,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/boxicons/css/boxicons.min.css">
     <link rel="stylesheet" href="port.css">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (sessionStorage.getItem('wipe')) document.documentElement.classList.add('arriving'); } catch (e) {}
+    </script>
 </head>
 <body>
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
     <header class="header" id="header">
         <a href="#home" class="logo">Klaus<span>.</span></a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><i class="bx bx-menu"></i></button>
@@ -30,7 +36,10 @@
         <section class="home" id="home">
             <div class="home-content">
                 <p class="eyebrow">Hello, it's me</p>
-                <h1>Michael <span>Kiberenge</span></h1>
+                <h1 aria-label="Michael Kiberenge">
+                    <span class="line" aria-hidden="true"><span class="word">Michael</span></span>
+                    <span class="line" aria-hidden="true"><span class="word accent">Kiberenge</span></span>
+                </h1>
                 <h3>I'm a <span class="typed-wrap"><span id="text"></span></span></h3>
                 <p class="lead">I design and build fast, responsive websites for businesses, and I back them up with solid networking and hands-on IT. Based in Nairobi, Kenya.</p>
                 <div class="home-actions">
@@ -45,11 +54,19 @@
                 </div>
             </div>
             <div class="home-stats">
-                <div class="stat"><strong>3+</strong><span>Years in ICT &amp; web</span></div>
-                <div class="stat"><strong>Local</strong><span>Nairobi business sites</span></div>
+                <div class="stat"><strong><span data-count="3">3</span>+</strong><span>Years in ICT &amp; web</span></div>
+                <div class="stat"><strong data-count-projects>8</strong><span>Projects, live and in progress</span></div>
                 <div class="stat"><strong>Full</strong><span>Web + networking + design</span></div>
             </div>
         </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Websites</span><i></i><span class="o">Networking &amp; CCTV</span><i></i><span>Hardware repair</span><i></i><span class="o">Product flyers</span><i></i><span>Frontend development</span><i></i><span class="o">Nairobi</span><i></i>
+                <span>Websites</span><i></i><span class="o">Networking &amp; CCTV</span><i></i><span>Hardware repair</span><i></i><span class="o">Product flyers</span><i></i><span>Frontend development</span><i></i><span class="o">Nairobi</span><i></i>
+            </div>
+        </div>
 
         <!-- ABOUT -->
         <section class="section about" id="about">
@@ -63,7 +80,7 @@
                 <p>My background is a Diploma in ICT from RVIST Nakuru (2021-2023), where I also gained hands-on experience in hardware repair, CCTV installation and networking. That mix means I can build your website and also set up the network it runs on.</p>
                 <ul class="facts">
                     <li><i class='bx bx-map'></i> Nairobi, Kenya</li>
-                    <li><i class='bx bx-graduation'></i> Diploma in ICT, RVIST Nakuru</li>
+                    <li><i class='bx bxs-graduation'></i> Diploma in ICT, RVIST Nakuru</li>
                     <li><i class='bx bx-briefcase'></i> Open to freelance and full-time work</li>
                 </ul>
                 <a href="#contact" class="btn">Let's talk</a>
@@ -252,6 +269,7 @@
     <a href="#home" class="top" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
 
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="vendor/lenis.min.js"></script>
     <script src="port.js"></script>
 </body>
 </html>

@@ -132,9 +132,15 @@ ul { list-style: none; }
     font-size: clamp(40px, 7vw, 72px);
     line-height: 1.05;
     margin: 8px 0;
-    animation: slideRight .8s ease both .1s;
 }
-.home-content h1 span { color: var(--accent); }
+.home-content h1 .line { display: block; overflow: hidden; padding-bottom: .08em; }
+.home-content h1 .word { display: inline-block; }
+.home-content h1 .accent { color: var(--accent); }
+/* Headline rises out of a mask on load (the one orchestrated entrance) */
+.js .home-content h1 .word { transform: translateY(115%); animation: wordUp 1s cubic-bezier(.2, .8, .2, 1) forwards; }
+.js .home-content h1 .line:nth-child(1) .word { animation-delay: .25s; }
+.js .home-content h1 .line:nth-child(2) .word { animation-delay: .4s; }
+@keyframes wordUp { to { transform: none; } }
 .home-content h3 {
     font-size: clamp(22px, 3vw, 32px);
     font-weight: 600;
@@ -177,6 +183,7 @@ ul { list-style: none; }
 }
 .stat strong { display: block; font-size: 28px; color: var(--accent); }
 .stat span { color: var(--muted); font-size: 14px; }
+.stat strong span { color: inherit; font-size: inherit; }
 
 /* ---------- Sections ---------- */
 .section { padding: 100px 8%; }
@@ -439,8 +446,8 @@ ul { list-style: none; }
 .lightbox img { max-height: 90vh; max-width: 95vw; border-radius: 10px; }
 
 /* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ---------- Animations ---------- */
 @keyframes slideRight { from { transform: translateX(-80px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -449,7 +456,7 @@ ul { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
 }
 
@@ -482,4 +489,104 @@ ul { list-style: none; }
     .navbar .nav-cta { margin: 14px 0 0; text-align: center; border-radius: 30px; }
     .section { padding: 70px 6%; }
     .home { padding: 100px 6% 50px; }
+}
+
+/* =========================================================
+   Motion layer: smooth scroll, marquee, cursor, page wipe
+   ========================================================= */
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Marquee strip between hero and about */
+.marquee {
+    overflow: hidden;
+    padding: 26px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+    font-size: clamp(34px, 5.5vw, 68px);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--text);
+}
+.marquee-track span.o { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
+.marquee-track i {
+    width: 14px; height: 14px;
+    flex: none;
+    background: var(--accent);
+    transform: rotate(45deg);
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Project cards: image drifts inside its frame while scrolling */
+.thumb img { transform: scale(1.12); translate: 0 var(--py, 0px); will-change: transform, translate; }
+.project:hover .thumb img { transform: scale(1.2); }
+.about-img img { translate: 0 var(--py, 0px); }
+
+/* Custom cursor (fine pointers only) */
+.cursor { display: none; }
+@media (hover: hover) and (pointer: fine) {
+    .js.has-cursor, .js.has-cursor a, .js.has-cursor button, .js.has-cursor .card, .js.has-cursor .project { cursor: none; }
+    .js.has-cursor input, .js.has-cursor textarea { cursor: text; }
+    .js.has-cursor .cursor {
+        display: flex;
+        position: fixed;
+        top: 0; left: 0;
+        width: 14px; height: 14px;
+        margin: -7px 0 0 -7px;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--bg);
+        pointer-events: none;
+        z-index: 400;
+        opacity: 0;
+        transition: width .3s cubic-bezier(.2, .8, .2, 1), height .3s cubic-bezier(.2, .8, .2, 1), margin .3s cubic-bezier(.2, .8, .2, 1), background .3s, opacity .3s;
+        will-change: transform;
+    }
+    .js.has-cursor .cursor.on { opacity: 1; }
+    .js.has-cursor .cursor.link { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: transparent; }
+    .js.has-cursor .cursor.label { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--accent); }
+    .cursor span { font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .2s; }
+    .cursor.label span { opacity: 1; }
+}
+
+/* Page transition wipe */
+.wipe {
+    position: fixed;
+    inset: 0;
+    background: var(--accent);
+    z-index: 500;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: transform .55s cubic-bezier(.76, 0, .24, 1);
+}
+.wipe.leaving { transform: translateY(0); }
+.arriving .wipe { transform: translateY(0); transition: none; }
+.arriving.arrived .wipe { transform: translateY(-100%); transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
+
+/* Respect reduced motion: switch the whole layer off */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .js .home-content h1 .word { transform: none; animation: none; }
+    .wipe { display: none; }
+    .thumb img, .project:hover .thumb img { transform: none; translate: none; }
+    .about-img img { translate: none; }
 }
